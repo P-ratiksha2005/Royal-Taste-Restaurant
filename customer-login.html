@@ -1,0 +1,134 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Taste Customer Login</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #111;
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+
+        .login-box {
+            width: 90%;
+            max-width: 400px;
+            padding: 35px;
+            background: #211e19;
+            border: 1px solid #c69b45;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #e5bd69;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin: 12px 0;
+            border: 1px solid #c69b45;
+            border-radius: 6px;
+            background: #111;
+            color: white;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 15px;
+            background: #d5ad60;
+            border: none;
+            border-radius: 6px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #message {
+            margin-top: 15px;
+            color: #ff7777;
+        }
+
+        a {
+            color: #e5bd69;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-box">
+    <h1>👑 ROYAL TASTE</h1>
+    <h3>Customer Login</h3>
+
+    <form id="customerLoginForm">
+        <input type="email" id="email"
+               placeholder="Enter Email" required>
+
+        <input type="password" id="password"
+               placeholder="Enter Password" required>
+
+        <button type="submit">LOGIN</button>
+    </form>
+
+    <p id="message"></p>
+
+    <p>New Customer?
+        <a href="register.html">Register Here</a>
+    </p>
+
+    <p><a href="index.html">Back to Home</a></p>
+</div>
+
+<script>
+document.getElementById("customerLoginForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+    const message = document.getElementById("message");
+
+    try {
+        const response = await fetch("/api/customer/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            credentials: "same-origin",
+            body: JSON.stringify({ email, password })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Login failed");
+        }
+
+    window.location.href = "/customer-dashboard.html";
+
+    } catch (error) {
+        message.textContent = error.message;
+    }
+});
+</script>
+
+</body>
+</html>
+```

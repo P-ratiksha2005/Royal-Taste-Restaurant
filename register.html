@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Registration - Royal Taste</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #15120e;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .register-box {
+            width: 350px;
+            padding: 30px;
+            background: #252019;
+            border: 1px solid #d4af37;
+            border-radius: 12px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #d4af37;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+            border: 1px solid #d4af37;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 12px;
+            background: #d4af37;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        a {
+            color: #d4af37;
+        }
+
+        p {
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="register-box">
+    <h2>Royal Taste</h2>
+    <h3>Create Account</h3>
+
+    <form id="registerForm">
+        <input type="text" id="name" placeholder="Full Name" required>
+
+        <input type="email" id="email" placeholder="Email Address" required>
+
+        <input type="tel" id="phone" placeholder="Mobile Number"
+               pattern="[0-9]{10}" maxlength="10" required>
+
+        <input type="password" id="password"
+               placeholder="Password (minimum 8 characters)"
+               minlength="8" required>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p id="message"></p>
+
+    <p>Already have an account?
+        <a href="login.html">Login Here</a>
+    </p>
+</div>
+
+<script>
+document.getElementById("registerForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const customer = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        phone: document.getElementById("phone").value,
+        password: document.getElementById("password").value
+    };
+
+    try {
+        const response = await fetch("/api/customer/register", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(customer)
+        });
+
+        const data = await response.json();
+        document.getElementById("message").textContent = data.message;
+
+        if (response.ok) {
+            document.getElementById("registerForm").reset();
+            setTimeout(() => {
+                window.location.href = "customer-login.html";
+            }, 1500);
+        }
+
+    } catch (error) {
+        document.getElementById("message").textContent =
+            "Registration failed. Please try again.";
+    }
+});
+</script>
+
+</body>
+</html>
