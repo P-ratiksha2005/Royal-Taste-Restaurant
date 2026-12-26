@@ -34,9 +34,9 @@ app.use(session({
     }
 }));
 
-// MONGODB CONNECTION
-mongoose.connect("mongodb://127.0.0.1:27017/royal_taste")
-    .then(() => console.log("MongoDB Connected Successfully!"))
+// // MONGODB CONNECTION
+mongoose.connect(process.env.MONGODB_URI)
+    .then(() => console.log("MongoDB Atlas Connected Successfully!"))
     .catch(error => console.log("MongoDB Error:", error));
 
 
