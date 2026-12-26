@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://royal-taste-restaurant-v17z.onrender.com/sitemap.xml
