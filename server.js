@@ -722,8 +722,11 @@ app.get("/api/menu", async (req, res) => {
         res.json(menu);
 
     } catch (error) {
+        console.error("MENU LOAD ERROR:", error);
+
         res.status(500).json({
-            message: "Unable to load menu"
+            message: "Unable to load menu",
+            error: error.message
         });
     }
 });
